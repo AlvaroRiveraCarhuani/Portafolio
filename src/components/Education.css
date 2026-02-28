@@ -1,0 +1,114 @@
+/* ===== Education Section ===== */
+.education {
+    padding: var(--section-padding);
+    position: relative;
+    z-index: 1;
+}
+
+.education-timeline {
+    position: relative;
+    max-width: 700px;
+    margin: 0 auto;
+    padding-left: 40px;
+}
+
+.education-timeline::before {
+    content: '';
+    position: absolute;
+    left: 14px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom,
+            var(--accent-cyan),
+            var(--accent-violet),
+            transparent);
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 2.5rem;
+}
+
+.timeline-item:last-child {
+    margin-bottom: 0;
+}
+
+.timeline-dot {
+    position: absolute;
+    left: -33px;
+    top: 24px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--accent-gradient);
+    border: 3px solid var(--bg-primary);
+    z-index: 2;
+    box-shadow: 0 0 16px rgba(0, 212, 255, 0.4);
+    animation: pulseDot 2.5s ease-in-out infinite;
+}
+
+@keyframes pulseDot {
+
+    0%,
+    100% {
+        box-shadow: 0 0 16px rgba(0, 212, 255, 0.4);
+    }
+
+    50% {
+        box-shadow: 0 0 24px rgba(0, 212, 255, 0.7);
+    }
+}
+
+.timeline-content {
+    padding: 1.5rem 2rem;
+}
+
+.timeline-year {
+    display: inline-block;
+    padding: 3px 12px;
+    border-radius: 50px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    background: rgba(0, 212, 255, 0.1);
+    color: var(--accent-cyan);
+    border: 1px solid rgba(0, 212, 255, 0.2);
+    margin-bottom: 0.75rem;
+}
+
+.timeline-degree {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--text-heading);
+    margin-bottom: 0.25rem;
+}
+
+.timeline-institution {
+    font-size: 0.95rem;
+    color: var(--accent-violet);
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+}
+
+.timeline-description {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .education-timeline {
+        padding-left: 30px;
+    }
+
+    .timeline-dot {
+        left: -24px;
+        width: 12px;
+        height: 12px;
+    }
+
+    .timeline-content {
+        padding: 1.25rem 1.5rem;
+    }
+}

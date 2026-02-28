@@ -1,0 +1,135 @@
+/* ===== Navbar — Terminal Theme ===== */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    padding: 0.6rem 0;
+    transition: var(--transition-medium);
+}
+
+.navbar.scrolled {
+    background: rgba(13, 17, 23, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--terminal-border);
+}
+
+.navbar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.navbar-logo {
+    font-family: var(--font-mono);
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--accent-green);
+    cursor: pointer;
+    letter-spacing: -0.5px;
+}
+
+.navbar-logo .logo-at {
+    color: var(--accent-amber);
+}
+
+.navbar-logo .logo-tilde {
+    color: var(--text-secondary);
+}
+
+.navbar-links {
+    display: flex;
+    gap: 1.75rem;
+    align-items: center;
+}
+
+.navbar-links li a {
+    font-family: var(--font-mono);
+    color: var(--text-secondary);
+    font-size: 0.82rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition-fast);
+    position: relative;
+    padding-bottom: 4px;
+}
+
+.navbar-links li a::before {
+    content: './';
+    color: var(--accent-green);
+    opacity: 0;
+    transition: var(--transition-fast);
+    margin-right: 0;
+}
+
+.navbar-links li a:hover::before {
+    opacity: 1;
+    margin-right: 2px;
+}
+
+.navbar-links li a:hover {
+    color: var(--accent-green);
+}
+
+/* Hamburger */
+.hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 4px;
+    z-index: 1001;
+}
+
+.hamburger span {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: var(--accent-green);
+    transition: var(--transition-medium);
+    border-radius: 1px;
+}
+
+.hamburger.open span:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+}
+
+.hamburger.open span:nth-child(2) {
+    opacity: 0;
+}
+
+.hamburger.open span:nth-child(3) {
+    transform: rotate(-45deg) translate(5px, -5px);
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .hamburger {
+        display: flex;
+    }
+
+    .navbar-links {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 260px;
+        height: 100vh;
+        background: rgba(13, 17, 23, 0.97);
+        backdrop-filter: blur(20px);
+        flex-direction: column;
+        justify-content: center;
+        gap: 2.5rem;
+        transition: var(--transition-medium);
+        border-left: 1px solid var(--terminal-border);
+    }
+
+    .navbar-links.open {
+        right: 0;
+    }
+
+    .navbar-links li a {
+        font-size: 1rem;
+    }
+}

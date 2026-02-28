@@ -1,0 +1,160 @@
+/* ===== Contact — Terminal Theme (simplified) ===== */
+.contact {
+    padding: var(--section-padding);
+    position: relative;
+    z-index: 1;
+    padding-bottom: 40px;
+}
+
+.contact-terminal {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.contact-body {
+    text-align: center;
+}
+
+.contact-cta-title {
+    font-family: var(--font-mono);
+    font-size: 1.6rem;
+    font-weight: 800;
+    margin-bottom: 0.75rem;
+    color: var(--accent-green);
+}
+
+.contact-cta-text {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    margin-bottom: 0.75rem;
+    line-height: 1.6;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.contact-location {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--accent-amber);
+    margin-bottom: 2rem;
+}
+
+.contact-location::before {
+    content: '📍 ';
+}
+
+.contact-cta-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    justify-content: center;
+    margin-bottom: 2rem;
+}
+
+.contact-cta-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px 24px;
+    border-radius: var(--radius-sm);
+    font-size: 0.9rem;
+    font-weight: 600;
+    font-family: var(--font-mono);
+    transition: var(--transition-medium);
+    cursor: pointer;
+    text-decoration: none;
+    border: 1px solid var(--terminal-border);
+    background: transparent;
+}
+
+.contact-cta-btn.linkedin {
+    color: #58a6ff;
+    border-color: rgba(88, 166, 255, 0.3);
+}
+
+.contact-cta-btn.linkedin:hover {
+    background: rgba(88, 166, 255, 0.1);
+    border-color: #58a6ff;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(88, 166, 255, 0.15);
+}
+
+.contact-cta-btn.github {
+    color: var(--text-heading);
+}
+
+.contact-cta-btn.github:hover {
+    border-color: var(--text-heading);
+    background: rgba(230, 237, 243, 0.05);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(230, 237, 243, 0.1);
+}
+
+.contact-cta-btn.email {
+    color: var(--accent-green);
+    border-color: rgba(0, 255, 65, 0.3);
+}
+
+.contact-cta-btn.email:hover {
+    background: rgba(0, 255, 65, 0.08);
+    border-color: var(--accent-green);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 255, 65, 0.15);
+}
+
+.contact-cta-btn.phone {
+    color: var(--accent-amber);
+    border-color: rgba(255, 184, 108, 0.3);
+}
+
+.contact-cta-btn.phone:hover {
+    background: rgba(255, 184, 108, 0.08);
+    border-color: var(--accent-amber);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 184, 108, 0.15);
+}
+
+/* Terminal prompt in footer */
+.contact-terminal-prompt {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    margin-top: 1.5rem;
+}
+
+.contact-terminal-prompt .prompt-green {
+    color: var(--accent-green);
+}
+
+/* Footer */
+.footer {
+    text-align: center;
+    padding: 2rem 0;
+    border-top: 1px solid var(--terminal-border);
+    position: relative;
+    z-index: 1;
+}
+
+.footer p {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+.footer-green {
+    color: var(--accent-green);
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .contact-cta-buttons {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .contact-cta-title {
+        font-size: 1.3rem;
+    }
+}

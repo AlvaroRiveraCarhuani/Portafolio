@@ -1,0 +1,322 @@
+/* ===== Hero — Terminal Theme ===== */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+    padding: 120px 24px 80px;
+}
+
+.hero-content {
+    text-align: center;
+    max-width: 750px;
+}
+
+/* Profile photo — subtle elegant animation */
+.hero-photo-wrapper {
+    display: inline-block;
+    margin-bottom: 2rem;
+    position: relative;
+}
+
+.hero-photo-border {
+    width: 170px;
+    height: 170px;
+    border-radius: 50%;
+    padding: 3px;
+    background: var(--terminal-border);
+    position: relative;
+    transition: var(--transition-medium);
+}
+
+.hero-photo-border::before {
+    content: '';
+    position: absolute;
+    inset: -3px;
+    border-radius: 50%;
+    border: 1px solid transparent;
+    border-top-color: var(--accent-green);
+    border-right-color: var(--accent-green);
+    animation: subtleSpin 8s linear infinite;
+    opacity: 0.6;
+}
+
+.hero-photo-border::after {
+    content: '';
+    position: absolute;
+    inset: -8px;
+    border-radius: 50%;
+    border: 1px solid transparent;
+    border-bottom-color: var(--accent-cyan);
+    border-left-color: var(--accent-cyan);
+    animation: subtleSpin 12s linear infinite reverse;
+    opacity: 0.3;
+}
+
+.hero-photo-border:hover {
+    box-shadow: 0 0 30px rgba(0, 255, 65, 0.15);
+}
+
+.hero-photo-border:hover::before {
+    opacity: 1;
+}
+
+.hero-photo {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--bg-primary);
+    filter: grayscale(10%);
+    transition: var(--transition-medium);
+}
+
+.hero-photo-border:hover .hero-photo {
+    filter: grayscale(0%);
+}
+
+@keyframes subtleSpin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* Terminal prompt text */
+.hero-prompt {
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.75rem;
+}
+
+.hero-prompt .prompt-symbol {
+    color: var(--accent-green);
+}
+
+.hero-prompt .prompt-path {
+    color: var(--accent-cyan);
+}
+
+.hero-prompt .prompt-cmd {
+    color: var(--accent-amber);
+}
+
+/* Title */
+.hero-title {
+    font-size: 2.8rem;
+    font-weight: 900;
+    margin-bottom: 0.5rem;
+    letter-spacing: -1px;
+}
+
+.hero-title-name {
+    color: var(--accent-green);
+}
+
+/* Typing animation */
+.hero-typing-line {
+    font-family: var(--font-mono);
+    font-size: 1.05rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.3rem;
+    min-height: 1.5em;
+}
+
+.hero-typing-line .typed-text {
+    color: var(--accent-amber);
+    border-right: 2px solid var(--accent-green);
+    animation: blink 1s step-end infinite;
+    padding-right: 4px;
+}
+
+@keyframes blink {
+
+    0%,
+    100% {
+        border-color: var(--accent-green);
+    }
+
+    50% {
+        border-color: transparent;
+    }
+}
+
+.hero-role {
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    color: var(--accent-cyan);
+    font-weight: 500;
+    margin-bottom: 2rem;
+    letter-spacing: 0.5px;
+}
+
+.hero-role::before {
+    content: '> ';
+    color: var(--accent-green);
+}
+
+/* Buttons */
+.hero-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+}
+
+.btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 26px;
+    background: var(--accent-green);
+    color: var(--bg-primary);
+    font-weight: 700;
+    font-size: 0.9rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--accent-green);
+    cursor: pointer;
+    transition: var(--transition-medium);
+    font-family: var(--font-mono);
+    text-decoration: none;
+}
+
+.btn-primary:hover {
+    background: transparent;
+    color: var(--accent-green);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 255, 65, 0.2);
+}
+
+.btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 26px;
+    background: transparent;
+    color: var(--text-heading);
+    font-weight: 600;
+    font-size: 0.9rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--terminal-border);
+    cursor: pointer;
+    transition: var(--transition-medium);
+    font-family: var(--font-mono);
+    text-decoration: none;
+}
+
+.btn-secondary:hover {
+    border-color: var(--accent-green);
+    color: var(--accent-green);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 255, 65, 0.1);
+}
+
+/* Social icons */
+.hero-socials {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+}
+
+.hero-social-link {
+    width: 42px;
+    height: 42px;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: 1px solid var(--terminal-border);
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    transition: var(--transition-medium);
+}
+
+.hero-social-link:hover {
+    color: var(--accent-green);
+    border-color: var(--accent-green);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px rgba(0, 255, 65, 0.15);
+}
+
+/* Scroll indicator */
+.hero-scroll-indicator {
+    position: absolute;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    color: var(--text-secondary);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.scroll-arrow {
+    font-size: 1.2rem;
+    color: var(--accent-green);
+    animation: bounceDown 2s ease-in-out infinite;
+}
+
+@keyframes bounceDown {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(6px);
+    }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .hero {
+        padding: 100px 24px 60px;
+    }
+
+    .hero-photo-border {
+        width: 130px;
+        height: 130px;
+    }
+
+    .hero-title {
+        font-size: 2rem;
+    }
+
+    .hero-typing-line {
+        font-size: 0.9rem;
+    }
+
+    .hero-role {
+        font-size: 0.85rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-title {
+        font-size: 1.7rem;
+    }
+
+    .hero-photo-border {
+        width: 110px;
+        height: 110px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+}
