@@ -11,6 +11,13 @@ const fadeInUp = {
     }),
 };
 
+function hexToRgba(hex, alpha) {
+    const r = parseInt(hex.slice(1, 3), 16);
+    const g = parseInt(hex.slice(3, 5), 16);
+    const b = parseInt(hex.slice(5, 7), 16);
+    return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+}
+
 function Skills() {
     const { skillCategories } = portfolioData;
 
@@ -56,18 +63,37 @@ function Skills() {
                                     variants={fadeInUp}
                                     custom={catIdx + 1}
                                 >
-                                    <span className={`skill-category-name ${cat.color}`}>
+                                    <span
+                                        className="skill-category-name"
+                                        style={{ color: cat.labelColor }}
+                                    >
                                         {cat.name}
                                     </span>
                                     <div className="skill-items">
                                         {cat.items.map((skill) => {
                                             const Icon = skill.icon;
+                                            const c = skill.color;
                                             return (
                                                 <span
                                                     key={skill.name}
-                                                    className={`skill-item ${cat.color}`}
+                                                    className="skill-item"
+                                                    style={{
+                                                        '--skill-color': c,
+                                                        borderColor: hexToRgba(c, 0.3),
+                                                        color: c,
+                                                    }}
+                                                    onMouseEnter={(e) => {
+                                                        e.currentTarget.style.borderColor = c;
+                                                        e.currentTarget.style.boxShadow = `0 4px 14px ${hexToRgba(c, 0.2)}`;
+                                                        e.currentTarget.style.background = hexToRgba(c, 0.08);
+                                                    }}
+                                                    onMouseLeave={(e) => {
+                                                        e.currentTarget.style.borderColor = hexToRgba(c, 0.3);
+                                                        e.currentTarget.style.boxShadow = 'none';
+                                                        e.currentTarget.style.background = 'transparent';
+                                                    }}
                                                 >
-                                                    <Icon className="skill-item-icon" />
+                                                    <Icon className="skill-item-icon" style={{ color: c }} />
                                                     {skill.name}
                                                 </span>
                                             );

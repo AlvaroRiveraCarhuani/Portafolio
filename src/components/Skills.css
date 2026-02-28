@@ -1,4 +1,4 @@
-/* ===== Skills — Terminal Category Style ===== */
+/* ===== Skills — Terminal Category Style with Individual Colors ===== */
 .skills {
     padding: var(--section-padding);
     position: relative;
@@ -45,26 +45,6 @@
     padding-top: 0.15rem;
 }
 
-.skill-category-name.green {
-    color: var(--accent-green);
-}
-
-.skill-category-name.amber {
-    color: var(--accent-amber);
-}
-
-.skill-category-name.cyan {
-    color: var(--accent-cyan);
-}
-
-.skill-category-name.pink {
-    color: var(--accent-pink);
-}
-
-.skill-category-name.purple {
-    color: var(--accent-purple);
-}
-
 .skill-category-name::after {
     content: ':';
     margin-left: 2px;
@@ -101,56 +81,6 @@
 
 .skill-item:hover {
     transform: translateY(-2px);
-}
-
-.skill-item.green:hover {
-    border-color: var(--accent-green);
-    color: var(--accent-green);
-    box-shadow: 0 4px 14px rgba(0, 255, 65, 0.12);
-}
-
-.skill-item.amber:hover {
-    border-color: var(--accent-amber);
-    color: var(--accent-amber);
-    box-shadow: 0 4px 14px rgba(255, 184, 108, 0.12);
-}
-
-.skill-item.cyan:hover {
-    border-color: var(--accent-cyan);
-    color: var(--accent-cyan);
-    box-shadow: 0 4px 14px rgba(139, 233, 253, 0.12);
-}
-
-.skill-item.pink:hover {
-    border-color: var(--accent-pink);
-    color: var(--accent-pink);
-    box-shadow: 0 4px 14px rgba(255, 121, 198, 0.12);
-}
-
-.skill-item.purple:hover {
-    border-color: var(--accent-purple);
-    color: var(--accent-purple);
-    box-shadow: 0 4px 14px rgba(189, 147, 249, 0.12);
-}
-
-.skill-item.green:hover .skill-item-icon {
-    color: var(--accent-green);
-}
-
-.skill-item.amber:hover .skill-item-icon {
-    color: var(--accent-amber);
-}
-
-.skill-item.cyan:hover .skill-item-icon {
-    color: var(--accent-cyan);
-}
-
-.skill-item.pink:hover .skill-item-icon {
-    color: var(--accent-pink);
-}
-
-.skill-item.purple:hover .skill-item-icon {
-    color: var(--accent-purple);
 }
 
 /* Responsive */

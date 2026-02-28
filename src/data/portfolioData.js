@@ -10,7 +10,6 @@ import {
     FaLinux,
     FaDatabase,
     FaHtml5,
-    FaCss3Alt,
 } from "react-icons/fa";
 import {
     SiFastapi,
@@ -39,50 +38,50 @@ const portfolioData = {
     about:
         "Estudiante de último año de Ingeniería de Sistemas (UAB) enfocado en DevOps y Backend. Especialista en la automatización de infraestructura con Docker y el desarrollo de aplicaciones escalables con Python (FastAPI, Flask) y React, priorizando la seguridad mediante JWT y RBAC.",
 
-    // Skills grouped by category (no percentages)
+    // Skills grouped by category — each item has its own brand color
     skillCategories: [
         {
             name: "Languages",
-            color: "green",
+            labelColor: "#00ff41",
             items: [
-                { name: "Python", icon: FaPython },
-                { name: "JavaScript", icon: SiJavascript },
+                { name: "Python", icon: FaPython, color: "#3776AB" },
+                { name: "JavaScript", icon: SiJavascript, color: "#F7DF1E" },
             ],
         },
         {
             name: "Backend",
-            color: "amber",
+            labelColor: "#ffb86c",
             items: [
-                { name: "FastAPI", icon: SiFastapi },
-                { name: "Flask", icon: SiFlask },
-                { name: "REST APIs", icon: FaDatabase },
-                { name: "JWT & RBAC", icon: SiJsonwebtokens },
+                { name: "FastAPI", icon: SiFastapi, color: "#009688" },
+                { name: "Flask", icon: SiFlask, color: "#adbac7" },
+                { name: "REST APIs", icon: FaDatabase, color: "#00ff41" },
+                { name: "JWT & RBAC", icon: SiJsonwebtokens, color: "#d63aff" },
             ],
         },
         {
             name: "Frontend",
-            color: "cyan",
+            labelColor: "#8be9fd",
             items: [
-                { name: "React", icon: FaReact },
-                { name: "HTML5/CSS3", icon: FaHtml5 },
+                { name: "React", icon: FaReact, color: "#61DAFB" },
+                { name: "HTML5/CSS3", icon: FaHtml5, color: "#E34F26" },
             ],
         },
         {
             name: "DevOps & Tools",
-            color: "pink",
+            labelColor: "#ff79c6",
             items: [
-                { name: "Docker", icon: FaDocker },
-                { name: "Linux", icon: FaLinux },
-                { name: "Git/GitHub", icon: FaGitAlt },
-                { name: "CI/CD", icon: SiGithubactions },
+                { name: "Docker", icon: FaDocker, color: "#2496ED" },
+                { name: "Linux", icon: FaLinux, color: "#FCC624" },
+                { name: "Git/GitHub", icon: FaGitAlt, color: "#F05032" },
+                { name: "CI/CD", icon: SiGithubactions, color: "#2088FF" },
             ],
         },
         {
             name: "Databases",
-            color: "purple",
+            labelColor: "#bd93f9",
             items: [
-                { name: "MySQL", icon: SiMysql },
-                { name: "Postgres", icon: SiPostgresql },
+                { name: "MySQL", icon: SiMysql, color: "#4479A1" },
+                { name: "Postgres", icon: SiPostgresql, color: "#336791" },
             ],
         },
     ],

@@ -110,7 +110,7 @@ function Contact() {
             <footer className="footer">
                 <div className="container">
                     <p>
-                        <span className="footer-green">©</span> {new Date().getFullYear()} {personal.name} <span className="footer-green">|</span> Built with React <span className="footer-green">&amp;</span> ☕
+                        <span className="footer-green">©</span> {new Date().getFullYear()} {personal.name} <span className="footer-green">|</span> Built with React <span className="footer-green"></span> 
                     </p>
                 </div>
             </footer>
