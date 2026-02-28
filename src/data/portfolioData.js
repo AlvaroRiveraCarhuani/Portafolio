@@ -124,7 +124,7 @@ const portfolioData = {
     education: {
         degree: "Ingeniería de Sistemas",
         institution: "Universidad Adventista de Bolivia (UAB)",
-        year: "2020 – 2026 (Esperado)",
+        year: "2023 – 2026 (Esperado)",
     },
 
     languages: [
