@@ -73,6 +73,48 @@
     color: var(--accent-green);
 }
 
+/* Navbar Actions & Language Toggle */
+.navbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.lang-toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: rgba(22, 27, 34, 0.8);
+    border: 1px solid var(--terminal-border);
+    border-radius: var(--radius-sm);
+    padding: 4px 10px;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition-fast);
+}
+
+.lang-toggle-btn:hover {
+    border-color: var(--accent-green);
+    box-shadow: 0 0 10px rgba(0, 255, 65, 0.15);
+}
+
+.lang-option {
+    color: var(--text-secondary);
+    transition: var(--transition-fast);
+}
+
+.lang-option.active {
+    color: var(--accent-green);
+    text-shadow: 0 0 8px rgba(0, 255, 65, 0.4);
+}
+
+.lang-separator {
+    color: rgba(139, 148, 158, 0.4);
+    font-size: 0.7rem;
+}
+
 /* Hamburger */
 .hamburger {
     display: none;

@@ -5,7 +5,7 @@ import {
     FaEnvelope,
     FaPhoneAlt,
 } from 'react-icons/fa';
-import portfolioData from '../data/portfolioData';
+import { useLanguage } from '../context/LanguageContext';
 import './Contact.css';
 
 const fadeInUp = {
@@ -18,7 +18,8 @@ const fadeInUp = {
 };
 
 function Contact() {
-    const { personal } = portfolioData;
+    const { data } = useLanguage();
+    const { personal, contact } = data;
 
     return (
         <>
@@ -31,7 +32,7 @@ function Contact() {
                         viewport={{ once: true }}
                         variants={fadeInUp}
                     >
-                        contacto
+                        {contact.sectionTitle}
                     </motion.h2>
                     <motion.p
                         className="section-subtitle"
@@ -41,7 +42,7 @@ function Contact() {
                         variants={fadeInUp}
                         custom={1}
                     >
-                        ¿Tienes un proyecto en mente? Hablemos
+                        {contact.sectionSubtitle}
                     </motion.p>
 
                     <motion.div
@@ -56,14 +57,11 @@ function Contact() {
                             <div className="terminal-dot red"></div>
                             <div className="terminal-dot yellow"></div>
                             <div className="terminal-dot green"></div>
-                            <span className="terminal-title">contacto.sh — ~/portfolio</span>
+                            <span className="terminal-title">{contact.terminalTitle}</span>
                         </div>
                         <div className="terminal-body contact-body">
-                            <h3 className="contact-cta-title">¡Trabajemos juntos!</h3>
-                            <p className="contact-cta-text">
-                                Estoy buscando oportunidades donde pueda aportar
-                                mis conocimientos en Backend y DevOps.
-                            </p>
+                            <h3 className="contact-cta-title">{contact.ctaTitle}</h3>
+                            <p className="contact-cta-text">{contact.ctaText}</p>
                             <p className="contact-location">{personal.location}</p>
 
                             <div className="contact-cta-buttons">
@@ -84,13 +82,13 @@ function Contact() {
                                     <FaGithub /> GitHub
                                 </a>
                                 <a
-                                    href={`mailto:${personal.email}?subject=Contacto desde Portfolio&body=Hola Alvaro,%0D%0A%0D%0A`}
+                                    href={`mailto:${personal.email}?subject=${contact.emailSubject}&body=${contact.emailBody}`}
                                     className="contact-cta-btn email"
                                 >
                                     <FaEnvelope /> Email
                                 </a>
                                 <a
-                                    href={`https://wa.me/59176967951?text=Hola%20Alvaro%2C%20vi%20tu%20portafolio%20y%20me%20gustar%C3%ADa%20contactarte.`}
+                                    href={`https://wa.me/59176967951?text=${contact.whatsappText}`}
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className="contact-cta-btn phone"
@@ -100,7 +98,7 @@ function Contact() {
                             </div>
 
                             <p className="contact-terminal-prompt">
-                                <span className="prompt-green">❯</span> echo &quot;Gracias por visitar mi portafolio&quot; <span className="typing-cursor"></span>
+                                <span className="prompt-green">❯</span> {contact.terminalPrompt} <span className="typing-cursor"></span>
                             </p>
                         </div>
                     </motion.div>
@@ -110,7 +108,7 @@ function Contact() {
             <footer className="footer">
                 <div className="container">
                     <p>
-                        <span className="footer-green">©</span> {new Date().getFullYear()} {personal.name} <span className="footer-green">|</span> Built with React <span className="footer-green"></span> 
+                        <span className="footer-green">©</span> {new Date().getFullYear()} {personal.name} <span className="footer-green">|</span> {contact.footerText}{' '}
                     </p>
                 </div>
             </footer>

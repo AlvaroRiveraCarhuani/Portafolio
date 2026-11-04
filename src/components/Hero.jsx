@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { FaFileDownload, FaChevronDown } from 'react-icons/fa';
-import portfolioData from '../data/portfolioData';
+import { useLanguage } from '../context/LanguageContext';
 import './Hero.css';
 
 function TypingText({ text, delay = 0 }) {
@@ -10,6 +10,8 @@ function TypingText({ text, delay = 0 }) {
 
     useEffect(() => {
         let timeout;
+        setDisplayed('');
+        setDone(false);
         const startDelay = setTimeout(() => {
             let i = 0;
             const type = () => {
@@ -39,7 +41,8 @@ function TypingText({ text, delay = 0 }) {
 }
 
 function Hero() {
-    const { personal, socialLinks } = portfolioData;
+    const { data } = useLanguage();
+    const { personal, socialLinks, hero } = data;
 
     const scrollTo = (id) => {
         const el = document.getElementById(id);
@@ -113,14 +116,15 @@ function Hero() {
                         target="_blank"
                         rel="noopener noreferrer"
                         className="btn-primary"
+                        download
                     >
-                        <FaFileDownload /> cat cv.pdf
+                        <FaFileDownload /> {hero.cvBtn}
                     </a>
                     <button
                         className="btn-secondary"
                         onClick={() => scrollTo('contact')}
                     >
-                        ./contacto.sh
+                        {hero.contactBtn}
                     </button>
                 </motion.div>
 
@@ -147,7 +151,7 @@ function Hero() {
             </motion.div>
 
             <div className="hero-scroll-indicator" onClick={() => scrollTo('about')}>
-                <span>scroll</span>
+                <span>{hero.scroll}</span>
                 <FaChevronDown className="scroll-arrow" />
             </div>
         </section>

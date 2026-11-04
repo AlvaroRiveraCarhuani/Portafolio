@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import portfolioData from '../data/portfolioData';
+import { useLanguage } from '../context/LanguageContext';
 import './Skills.css';
 
 const fadeInUp = {
@@ -19,7 +19,9 @@ function hexToRgba(hex, alpha) {
 }
 
 function Skills() {
-    const { skillCategories } = portfolioData;
+    const { data } = useLanguage();
+    const { skills } = data;
+    const { categories } = skills;
 
     return (
         <section className="skills" id="skills">
@@ -31,7 +33,7 @@ function Skills() {
                     viewport={{ once: true }}
                     variants={fadeInUp}
                 >
-                    skills
+                    {skills.sectionTitle}
                 </motion.h2>
                 <motion.p
                     className="section-subtitle"
@@ -41,7 +43,7 @@ function Skills() {
                     variants={fadeInUp}
                     custom={1}
                 >
-                    Tecnologías y herramientas que utilizo
+                    {skills.sectionSubtitle}
                 </motion.p>
 
                 <div className="skills-terminal terminal-window">
@@ -49,11 +51,11 @@ function Skills() {
                         <div className="terminal-dot red"></div>
                         <div className="terminal-dot yellow"></div>
                         <div className="terminal-dot green"></div>
-                        <span className="terminal-title">skills.config — ~/portfolio</span>
+                        <span className="terminal-title">{skills.terminalTitle}</span>
                     </div>
                     <div className="terminal-body">
                         <div className="skills-categories">
-                            {skillCategories.map((cat, catIdx) => (
+                            {categories.map((cat, catIdx) => (
                                 <motion.div
                                     key={cat.name}
                                     className="skill-category"

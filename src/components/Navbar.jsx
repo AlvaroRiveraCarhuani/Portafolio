@@ -1,15 +1,10 @@
 import { useState, useEffect } from 'react';
+import { useLanguage } from '../context/LanguageContext';
 import './Navbar.css';
 
-const navItems = [
-    { label: 'inicio', to: 'hero' },
-    { label: 'sobre_mi', to: 'about' },
-    { label: 'skills', to: 'skills' },
-    { label: 'proyectos', to: 'projects' },
-    { label: 'contacto', to: 'contact' },
-];
-
 function Navbar() {
+    const { language, toggleLanguage, data } = useLanguage();
+    const { navItems } = data;
     const [scrolled, setScrolled] = useState(false);
     const [menuOpen, setMenuOpen] = useState(false);
 
@@ -35,15 +30,6 @@ function Navbar() {
                     <span className="logo-at">@</span>alvaro_rivera
                 </div>
 
-                <div
-                    className={`hamburger ${menuOpen ? 'open' : ''}`}
-                    onClick={() => setMenuOpen(!menuOpen)}
-                >
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </div>
-
                 <ul className={`navbar-links ${menuOpen ? 'open' : ''}`}>
                     {navItems.map((item) => (
                         <li key={item.to}>
@@ -51,6 +37,28 @@ function Navbar() {
                         </li>
                     ))}
                 </ul>
+
+                <div className="navbar-actions">
+                    <button
+                        className="lang-toggle-btn"
+                        onClick={toggleLanguage}
+                        title={language === 'es' ? 'Switch to English' : 'Cambiar a Español'}
+                        aria-label="Toggle language"
+                    >
+                        <span className={`lang-option ${language === 'es' ? 'active' : ''}`}>ES</span>
+                        <span className="lang-separator">/</span>
+                        <span className={`lang-option ${language === 'en' ? 'active' : ''}`}>EN</span>
+                    </button>
+
+                    <div
+                        className={`hamburger ${menuOpen ? 'open' : ''}`}
+                        onClick={() => setMenuOpen(!menuOpen)}
+                    >
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </div>
             </div>
         </nav>
     );

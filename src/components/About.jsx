@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import portfolioData from '../data/portfolioData';
+import { useLanguage } from '../context/LanguageContext';
 import './About.css';
 
 const fadeInUp = {
@@ -12,7 +12,8 @@ const fadeInUp = {
 };
 
 function About() {
-    const { about, personal, languages, softSkills, education } = portfolioData;
+    const { language, data } = useLanguage();
+    const { about, personal } = data;
 
     return (
         <section className="about" id="about">
@@ -24,7 +25,7 @@ function About() {
                     viewport={{ once: true, amount: 0.3 }}
                     variants={fadeInUp}
                 >
-                    sobre_mi
+                    {about.sectionTitle}
                 </motion.h2>
                 <motion.p
                     className="section-subtitle"
@@ -34,7 +35,7 @@ function About() {
                     variants={fadeInUp}
                     custom={1}
                 >
-                    Un poco más sobre quién soy
+                    {about.sectionSubtitle}
                 </motion.p>
 
                 <div className="about-terminal terminal-window">
@@ -42,7 +43,7 @@ function About() {
                         <div className="terminal-dot red"></div>
                         <div className="terminal-dot yellow"></div>
                         <div className="terminal-dot green"></div>
-                        <span className="terminal-title">about.md — ~/portfolio</span>
+                        <span className="terminal-title">{about.terminalTitle}</span>
                     </div>
                     <div className="terminal-body">
                         <motion.div
@@ -53,7 +54,7 @@ function About() {
                             variants={fadeInUp}
                             custom={2}
                         >
-                            <span className="about-line">{about}</span>
+                            <span className="about-line">{about.bio}</span>
                         </motion.div>
 
                         <div className="about-info-grid">
@@ -66,13 +67,13 @@ function About() {
                                 variants={fadeInUp}
                                 custom={3}
                             >
-                                <h3 className="about-info-block-title">🎓 Formación</h3>
+                                <h3 className="about-info-block-title">{about.educationTitle}</h3>
                                 <div className="about-education-inline">
-                                    <span className="edu-degree">{education.degree}</span>
+                                    <span className="edu-degree">{about.educationDegree}</span>
                                     <br />
-                                    <span className="edu-institution">{education.institution}</span>
+                                    <span className="edu-institution">{about.educationInstitution}</span>
                                     <br />
-                                    <span className="edu-year">{education.year}</span>
+                                    <span className="edu-year">{about.educationYear}</span>
                                 </div>
                             </motion.div>
 
@@ -85,9 +86,9 @@ function About() {
                                 variants={fadeInUp}
                                 custom={4}
                             >
-                                <h3 className="about-info-block-title">🌐 Idiomas</h3>
+                                <h3 className="about-info-block-title">{about.languagesTitle}</h3>
                                 <div className="about-tags">
-                                    {languages.map((lang) => (
+                                    {about.languages.map((lang) => (
                                         <span key={lang.name} className="tag tag-cyan">
                                             {lang.name} — {lang.level}
                                         </span>
@@ -104,9 +105,9 @@ function About() {
                                 variants={fadeInUp}
                                 custom={5}
                             >
-                                <h3 className="about-info-block-title">💡 Aptitudes</h3>
+                                <h3 className="about-info-block-title">{about.softSkillsTitle}</h3>
                                 <div className="about-tags">
-                                    {softSkills.map((skill) => (
+                                    {about.softSkills.map((skill) => (
                                         <span key={skill} className="tag tag-purple">
                                             {skill}
                                         </span>
@@ -123,7 +124,9 @@ function About() {
                                 variants={fadeInUp}
                                 custom={6}
                             >
-                                <h3 className="about-info-block-title">📍 Ubicación</h3>
+                                <h3 className="about-info-block-title">
+                                    {language === 'en' ? '📍 Location' : '📍 Ubicación'}
+                                </h3>
                                 <div className="about-tags">
                                     <span className="tag tag-amber">{personal.location}</span>
                                 </div>

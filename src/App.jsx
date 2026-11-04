@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import { LanguageProvider } from './context/LanguageContext';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
@@ -41,7 +42,7 @@ function Particles() {
 
 function App() {
     return (
-        <>
+        <LanguageProvider>
             <Particles />
             <Navbar />
             <main>
@@ -51,7 +52,7 @@ function App() {
                 <Projects />
                 <Contact />
             </main>
-        </>
+        </LanguageProvider>
     );
 }
 
